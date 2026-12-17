@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans",
+               "Yu Gothic", sans-serif;
+  color: #395443;
+  background: #e0f7de;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#stage {
+  position: relative;
+  width: min(100%, calc(100vh * 5 / 3));
+  width: min(100%, calc(
+    (100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 5 / 3
+  ));
+  aspect-ratio: 5 / 3;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#gate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #e0f7de;
+}
+
+.card {
+  width: min(90%, 560px);
+  padding: clamp(12px, 3vw, 32px);
+  text-align: center;
+  background: #f7fff1;
+  border: 3px solid #395443;
+  border-radius: 24px;
+}
+
+.card h1 { margin: 0 0 0.5em; }
+.card p { margin: 0.7em 0; }
+
+button {
+  border: 2px solid #395443;
+  border-radius: 16px;
+  padding: 0.65em 1.25em;
+  color: #395443;
+  background: #fffff6;
+  font: inherit;
+  font-weight: bold;
+  touch-action: manipulation;
+}
+
+button:disabled { opacity: 0.6; }
+#status { font-size: 0.9rem; overflow-wrap: anywhere; }
+
+#export {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+}
